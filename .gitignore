@@ -5,3 +5,6 @@ dist/
 *.log
 .DS_Store
 .superpowers/
+
+# Process notes are private; they live in the Harmonica brain
+docs/process-notes.md
