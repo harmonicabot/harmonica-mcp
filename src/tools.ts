@@ -478,7 +478,7 @@ tool(
     template_id: z.string().optional().describe('Template ID to use'),
     cross_pollination: z.boolean().optional().describe('Enable idea sharing between participant threads'),
     widgets_enabled: z.boolean().optional().describe('Enable AI-emitted Polls and ratings widgets (SingleSelect, MultiSelect, RatingScale, RankingList) during the session. Default false.'),
-    results_visibility: z.enum(['public', 'participants', 'host']).optional().describe('Who can see aggregated results. "host" = owner only; "participants" = anyone who completed (drives end-of-chat "See what others said" link); "public" = anyone with the URL. Defaults to "participants" for MCP-created sessions (programmatic use case usually wants distributed visibility); pass "host" explicitly to keep results private.'),
+    results_visibility: z.enum(['public', 'participants', 'host']).optional().describe('Who can see aggregated results. "host" = owner only; "participants" = anyone who answered at least one question, through their own link (in multi-step sessions, only people who finished; drives end-of-chat "See what others said" link); "public" = anyone with the URL. Defaults to "participants" for MCP-created sessions (programmatic use case usually wants distributed visibility); pass "host" explicitly to keep results private.'),
     project_id: z.string().optional().describe('Attach the new session to a project (workspace) by id, so it is grouped under that project. You must have editor access to the project. Create one with create_project or find one with list_projects.'),
     distribution: z.array(z.object({
       channel: z.string().describe('Distribution channel (e.g. "telegram")'),
@@ -554,7 +554,7 @@ tool(
     }).nullable().optional().describe('Snapshot of the Brief fields that produced the current `prompt` (HAR-859). Brief-drift detection compares this against current topic/goal/critical/context.'),
     cross_pollination: z.boolean().optional().describe('Enable/disable idea sharing between participant threads'),
     widgets_enabled: z.boolean().optional().describe('Enable AI-emitted Polls and ratings widgets (SingleSelect, MultiSelect, RatingScale, RankingList). Default false.'),
-    results_visibility: z.enum(['public', 'participants', 'host']).optional().describe('Who can see aggregated results. "host" = owner only; "participants" = anyone who completed; "public" = anyone with the URL.'),
+    results_visibility: z.enum(['public', 'participants', 'host']).optional().describe('Who can see aggregated results. "host" = owner only; "participants" = anyone who answered at least one question, through their own link (in multi-step sessions, only people who finished); "public" = anyone with the URL.'),
     project_id: z.string().nullable().optional().describe('Move the session into a project (workspace) by id, or pass `null` to detach it from all projects. Requires editor access to the target project. Attaching does not remove the session from any OTHER project it belongs to.'),
     welcome_message: z.string().optional().describe('Markdown welcome message shown on the session landing page before participants enter chat.'),
     meta_description: z.string().optional().describe('Session-specific OG meta description for landing-page link previews.'),
