@@ -90,7 +90,7 @@ for that surface.
 | `close_session` | End a session without deleting its participant threads, messages, summaries, or other data |
 | `reopen_session` | Reopen a completed session so participants can join again |
 | `list_sessions` | Paginate session metadata with optional status/search filters; `platform` scope requires a separately authorized global-admin audit key |
-| `get_session` | Get full session details (includes facilitation prompt) |
+| `get_session` | Get session details. The facilitation prompt, `context` and `critical` need editor access |
 | `get_questions` | Get pre-session questions (data collection form) |
 | `get_responses` | Get participant responses |
 | `get_summary` | Get AI-generated summary |
